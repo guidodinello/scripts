@@ -14,7 +14,7 @@ dev = [
     "ruff>=0.17.8",
     "mypy>=2.5.0",
     "pre-commit>=4.7.0",
-    "pylint>=4.2.0",
+    "pylint>=4.2.1",
 ]
 
 [tool.uv.sources]
@@ -34,7 +34,7 @@ module = "logger"
 ignore_missing_imports = true
 
 [build-system]
-requires = ["maturin>=1.16.0,<2.0"]
+requires = ["maturin>=1.17.1,<2.0"]
 build-backend = "maturin"
 
 [tool.maturin]
