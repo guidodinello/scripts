@@ -88,7 +88,7 @@ jobs:
           python-version: "3.14"
 
       - name: Install dependencies
-        run: uv venv && uv pip install -e ".[dev]"
+        run: uv sync --locked --dev
 
       - name: ruff format check
         run: uv run ruff format --check .
@@ -157,7 +157,7 @@ jobs:
           cache-dependency-glob: "uv.lock"
 
       - name: Install dependencies
-        run: uv venv && uv pip install -e ".[dev]"
+        run: uv sync --locked --dev
 
       - name: Run tests
         run: uv run pytest
