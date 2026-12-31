@@ -15,6 +15,7 @@ class WordDistance:
 
 def find_most_similar_words(
     obj_word: str,
+    # A plain str is a Sequence[str], so it type checks, but raises TypeError.
     word_list: Sequence[str],
     num_results: int = 10,
 ) -> list[WordDistance]: ...

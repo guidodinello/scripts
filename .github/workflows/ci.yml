@@ -162,8 +162,9 @@ jobs:
       - name: Run tests
         run: uv run pytest
 
-  # cargo test links against libpython, and setup-python puts it on the library
-  # path. The toolchain is pinned here and bumped by hand, like the zizmor one.
+  # Clippy and cargo test build PyO3 too, so they need a Python, and cargo test
+  # links against its libpython: setup-python provides both. The toolchain is
+  # pinned here and bumped by hand, like the zizmor one.
   lint-test-rust:
     name: Lint and test (Rust)
     runs-on: ${{ fromJSON(vars.CI_RUNNERS || '["ubuntu-latest"]') }}

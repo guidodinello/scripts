@@ -72,13 +72,13 @@ make lint
 make format
 ```
 
-The Rust code has its own checks, the same three CI runs:
+The Rust code has its own checks, the same three CI runs. Building it needs a Python, and `uv run` hands cargo the project's one:
 
 ```bash
 cd rust_utils/fuzzy_string_matcher
 cargo fmt --check
-CARGO_BUILD_WARNINGS=deny cargo clippy --all-targets --locked  # Cargo 1.97+
-cargo test --locked
+CARGO_BUILD_WARNINGS=deny uv run cargo clippy --all-targets --locked  # Cargo 1.97+
+uv run cargo test --locked
 ```
 
 ### Performance with Rust

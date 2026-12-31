@@ -6,7 +6,8 @@ edition = "2024"
 rust-version = "1.85"
 
 [lib]
-# The name Python imports. It must match the `#[pymodule]` in `src/lib.rs`.
+# The crate's name in Rust code. Python's import name is `module-name` in
+# pyproject.toml, which must match the `#[pymodule]` in `src/lib.rs`.
 name = "fuzzy_string_matcher"
 # "cdylib" is the shared library Python loads. "rlib" lets Rust code use the
 # crate too, without which `cargo test` skips the examples in the doc comments.

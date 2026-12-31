@@ -110,7 +110,7 @@ def test_returns_ten_results_by_default(fsm):
 
 
 def test_result_unpacks_into_word_and_distance(fsm):
-    """A result behaves like a (word, distance) pair."""
+    """A result unpacks into word and distance."""
     [result] = fsm.find_most_similar_words("helo", ["hello"], 1)
 
     word, distance = result
