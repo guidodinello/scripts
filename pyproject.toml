@@ -60,5 +60,8 @@ build-backend = "maturin"
 module-name = "fuzzy_string_matcher"
 # Specify the Rust manifest location
 manifest-path = "rust_utils/fuzzy_string_matcher/Cargo.toml"
+# maturin puts the type stub in a wheel built from the checkout, but leaves it
+# out of the source archive, so a wheel built from that archive would lose it.
+include = [{ path = "fuzzy_string_matcher.pyi", format = "sdist" }]
 # Include Python packages (list of package names, not paths)
 python-packages = ["cheatsheet", "open", "organize", "utils"]
