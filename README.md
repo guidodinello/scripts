@@ -72,6 +72,15 @@ make lint
 make format
 ```
 
+The Rust code has its own checks, the same three CI runs:
+
+```bash
+cd rust_utils/fuzzy_string_matcher
+cargo fmt --check
+CARGO_BUILD_WARNINGS=deny cargo clippy --all-targets --locked  # Cargo 1.97+
+cargo test --locked
+```
+
 ### Performance with Rust
 
 The fuzzy string matcher has a Rust implementation, which `make install` and `make install-dev` build. If it can't be imported, the scripts use the Python one without saying so. To check which one is in use:
