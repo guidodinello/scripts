@@ -112,7 +112,7 @@ if __name__ == "__main__":
                 print(f"\t1- {similar[0].word}")
                 recommendations = [similar[0]]
             else:
-                for index, (word, _) in enumerate(recommendations):
+                for index, (word, _) in enumerate(recommendations, start=1):
                     print(f"\t{index}- {word}")
 
             read = input("Open a similar cheatsheet? [number/n] ")
@@ -121,6 +121,8 @@ if __name__ == "__main__":
 
             try:
                 index = int(read)
+                if not 1 <= index <= len(recommendations):
+                    raise IndexError(index)
                 cheatsheet_file = lazy_find(
                     lambda x: x.stem.lower() == recommendations[index - 1].word,
                     cheatsheets(),
