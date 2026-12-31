@@ -17,6 +17,19 @@ dev = [
     "pylint>=4.2.1",
 ]
 
+[tool.uv]
+# By default uv rebuilds this project only when pyproject.toml, setup.py or
+# setup.cfg change (or a src/ folder appears), so after editing Rust code
+# `uv run` would keep using the old compiled module. Setting cache-keys
+# replaces those defaults, hence pyproject.toml is listed too.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "rust_utils/fuzzy_string_matcher/Cargo.toml" },
+    { file = "rust_utils/fuzzy_string_matcher/Cargo.lock" },
+    { file = "rust_utils/fuzzy_string_matcher/src/**/*.rs" },
+    { file = "fuzzy_string_matcher.pyi" },
+]
+
 [tool.uv.sources]
 # Git source, not a local path: the old absolute path only resolved on this
 # machine, which is exactly what .github/workflows/pipeline.yaml needs to
