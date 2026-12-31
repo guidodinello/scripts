@@ -192,9 +192,7 @@ class OpenProjectCommand:
 
     def _handle_not_found(self) -> int:
         """Handle case when project name is not found"""
-        msg = f"There's no project registered for the name: {self.project_name}\n"
-        msg += "Maybe you meant:"
-        print(msg)
+        print(f"There's no project registered for the name: {self.project_name}")
 
         # Show fuzzy matched projects
         similar = []
@@ -209,6 +207,11 @@ class OpenProjectCommand:
             logger.error("Error during fuzzy matching:  %s", e)
             print("Error finding similar project names")
 
+        if not similar:
+            print("Nothing matched.")
+            return 1
+
+        print("Maybe you meant:")
         recommendations = [
             match for match in similar if match.distance < SIMILARITY_THRESHOLD
         ]
