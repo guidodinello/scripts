@@ -127,6 +127,6 @@ if __name__ == "__main__":
                 )
                 open_cheatsheet(cheatsheet_file)  # type: ignore[arg-type]
                 sys.exit(0)
-            except (ValueError, IndexError):
+            except ValueError, IndexError:
                 print("Invalid input!")
                 sys.exit(1)

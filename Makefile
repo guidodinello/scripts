@@ -15,11 +15,11 @@ help:
 	@echo "  make clean          - Clean up build artifacts"
 
 install:
-	uv pip install -e .
+	uv sync --locked --no-dev
 
 install-dev:
-	uv pip install -e ".[dev]"
-	pre-commit install
+	uv sync --locked
+	uv run pre-commit install
 
 setup:
 	@chmod +x ./setup.sh
