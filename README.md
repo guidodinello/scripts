@@ -6,6 +6,8 @@ Collection of useful scripts that I made to automate various tasks.
 
 ### Installation
 
+Requires Python 3.14 (uv downloads it). Installing also builds a Rust extension.
+
 You can install the scripts using the Makefile:
 
 ```bash

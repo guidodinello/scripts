@@ -2,12 +2,28 @@
 Tests for the sfm module's find_most_similar_words function.
 """
 
+import importlib
+
 import pytest
 
-from utils.sfm import sfm as fsm
+from utils.sfm import sfm as selected_matcher
+
+RUST_MATCHER = "fuzzy_string_matcher"
+PYTHON_MATCHER = "utils.string_fuzzy_matcher"
 
 
-def test_find_most_similar_words():
+@pytest.fixture(name="fsm", params=[RUST_MATCHER, PYTHON_MATCHER])
+def fixture_fsm(request):
+    """Each implementation; a missing Rust module is a failure, not a skip."""
+    return importlib.import_module(request.param)
+
+
+def test_rust_matcher_is_selected():
+    """utils.sfm falls back to Python in silence, so check which one it picked."""
+    assert selected_matcher.__name__ == RUST_MATCHER
+
+
+def test_find_most_similar_words(fsm):
     """Test that find_most_similar_words returns expected results."""
     corpus = [
         "hello",
@@ -49,7 +65,7 @@ def test_find_most_similar_words():
     assert len(limited_results) <= 3
 
 
-def test_edge_cases():
+def test_edge_cases(fsm):
     """Test edge cases for find_most_similar_words."""
     corpus = ["hello", "world", "test"]
 

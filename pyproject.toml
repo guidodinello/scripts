@@ -3,7 +3,7 @@ name = "scripts"
 version = "0.1.0"
 description = "Collection of general tasks automation scripts"
 authors = [{ name = "Guido Dinello", email = "guido.dinello@gmail.com" }]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 readme = "README.md"
 license = { text = "MIT" }
 dependencies = ["logger"]
