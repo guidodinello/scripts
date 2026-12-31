@@ -113,7 +113,7 @@ if __name__ == "__main__":
                 sys.exit(0)
 
             files = list(cheatsheets())
-            similar = sfm.find_most_similar_words(  # type: ignore[attr-defined]
+            similar = sfm.find_most_similar_words(
                 cheatsheet_name,
                 [x.stem.lower() for x in files],
                 3,

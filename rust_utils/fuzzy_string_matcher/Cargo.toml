@@ -1,20 +1,26 @@
 [package]
 name = "rust_utils"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
+# The oldest toolchain that both edition 2024 and PyO3 0.30 accept.
+rust-version = "1.85"
 
 [lib]
-# The name of the native library. This is the name which will be used in Python to import the
-# library (i.e. `import string_sum`). If you change this, you must also change the name of the
-# `#[pymodule]` in `src/lib.rs`.
+# The crate's name in Rust code. Python's import name is `module-name` in
+# pyproject.toml, which must match the `#[pymodule]` in `src/lib.rs`.
 name = "fuzzy_string_matcher"
-# "cdylib" is necessary to produce a shared library for Python to import from.
-#
-# Downstream Rust code (including code in `bin/`, `examples/`, and `tests/`) will not be able
-# to `use string_sum;` unless the "rlib" or "lib" crate type is also included, e.g.:
-# crate-type = ["cdylib", "rlib"]
-crate-type = ["cdylib"]
-
+# "cdylib" is the shared library Python loads. "rlib" lets Rust code use the
+# crate too, without which `cargo test` skips the examples in the doc comments.
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-pyo3 = { version = "0.30", features = ["extension-module"] }
+pyo3 = "0.30"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "warn"
+needless_pass_by_value = "warn"
+unnecessary_wraps = "warn"
+undocumented_unsafe_blocks = "warn"

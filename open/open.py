@@ -197,7 +197,7 @@ class OpenProjectCommand:
         # Show fuzzy matched projects
         similar = []
         try:
-            similar = sfm.find_most_similar_words(  # type: ignore[attr-defined]
+            similar = sfm.find_most_similar_words(
                 self.project_name,
                 list(self.paths.keys()),
                 3,
