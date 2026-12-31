@@ -1,4 +1,4 @@
-[![Pipeline](https://github.com/guidodinello/scripts/actions/workflows/pipeline.yaml/badge.svg)](https://github.com/guidodinello/scripts/actions/workflows/pipeline.yaml)
+[![CI](https://github.com/guidodinello/scripts/actions/workflows/ci.yml/badge.svg)](https://github.com/guidodinello/scripts/actions/workflows/ci.yml)
 
 ### Description
 
@@ -16,12 +16,6 @@ make install
 
 # Installation with development tools
 make install-dev
-
-# Installation with Rust extensions (better performance)
-make install-rust
-
-# Full installation with development tools and Rust extensions
-make install-dev-rust
 ```
 
 After installation, you can set up shell aliases and completions:
@@ -74,21 +68,17 @@ make format
 
 ### Performance with Rust
 
-For better performance, you can use the Rust implementation of the fuzzy string matcher:
+The fuzzy string matcher has a Rust implementation, which `make install` and `make install-dev` build. If it can't be imported, the scripts use the Python one without saying so. To check which one is in use:
 
 ```bash
-make install-rust
+.venv/bin/python -c "from utils.sfm import sfm; print(sfm.__name__)"
 ```
 
-To verify that the Rust module is properly installed:
-
-```bash
-make check-rust
-```
+`fuzzy_string_matcher` is the Rust one; `utils.string_fuzzy_matcher` is the Python one.
 
 ### Future Improvements
 
 - [x] Allow the user to add some custom command to the open script (and persist it). For instance, if some project needs to spin up a database docker container, that would be useful.
 - [x] Add more comprehensive logging — swapped the bespoke logger for the shared [`logger`](https://github.com/guidodinello/logger) package (also used by `claude-client`/`claude-web-backup`): per-module loggers via `get_logger(__name__)`, TTY-aware color, and a single size-rotated `logs/scripts.log` instead of one unbounded file per day.
-- [x] Implement unit testing — a `tests/` suite already exists and runs in CI via `make test` (see the Pipeline badge above); currently covers the Rust fuzzy string matcher module.
+- [x] Implement unit testing — a `tests/` suite already exists and runs in CI (see the CI badge above); currently covers both fuzzy string matchers and the `cheatsheet` suggestion prompt.
 - [ ] Add more scripts
