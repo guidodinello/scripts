@@ -18,6 +18,12 @@ make install
 make install-dev
 ```
 
+`cheatsheet` reads the folder to look in from `cheatsheet/.env`. On a new clone, create it from the example (`-n` keeps one you already have) and set `folder=` to the absolute path of your cheatsheets (`~` is not expanded):
+
+```bash
+cp -n cheatsheet/.env.example cheatsheet/.env
+```
+
 After installation, you can set up shell aliases and completions:
 
 ```bash

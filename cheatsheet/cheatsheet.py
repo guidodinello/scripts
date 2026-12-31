@@ -29,6 +29,7 @@ Author:
 import os
 import subprocess
 import sys
+from collections import Counter
 from itertools import chain
 from pathlib import Path
 
@@ -70,6 +71,19 @@ def open_cheatsheet(cheatsheet_path: Path):
     subprocess.run(["xdg-open", path], check=True)
 
 
+def suggestions(names: list[str], candidates: list[Path]) -> list[tuple[str, Path]]:
+    """Pairs each suggested name with its own file. docker.md and docker.pdf
+    share a name, so those are labelled with their extension."""
+    repeats = Counter(x.stem.lower() for x in candidates)
+    unused = list(candidates)
+    pairs = []
+    for name in names:
+        path = next(x for x in unused if x.stem.lower() == name)
+        unused.remove(path)
+        pairs.append((path.name if repeats[name] > 1 else name, path))
+    return pairs
+
+
 if __name__ == "__main__":
     init_logging(log_file=LOG_FILE)
 
@@ -98,22 +112,25 @@ if __name__ == "__main__":
                 open_cheatsheet(cheatsheet_file)
                 sys.exit(0)
 
-            print("Cheatsheet not found. Maybe you meant:")
+            files = list(cheatsheets())
             similar = sfm.find_most_similar_words(  # type: ignore[attr-defined]
                 cheatsheet_name,
-                [x.stem.lower() for x in cheatsheets()],
+                [x.stem.lower() for x in files],
                 3,
             )
+            if not similar:
+                print("Cheatsheet not found, and nothing matched it.")
+                sys.exit(1)
+
+            print("Cheatsheet not found. Maybe you meant:")
             recommendations = list(
                 filter(lambda x: x.distance < SIMILARITY_THRESHOLD, similar),
             )
-            if len(recommendations) == 0:
-                # if no good enough recommendations, show first similar
-                print(f"\t1- {similar[0].word}")
-                recommendations = [similar[0]]
-            else:
-                for index, (word, _) in enumerate(recommendations, start=1):
-                    print(f"\t{index}- {word}")
+            # if no good enough recommendations, show first similar
+            words = [x.word for x in recommendations or similar[:1]]
+            offered = suggestions(words, files)
+            for index, (label, _) in enumerate(offered, start=1):
+                print(f"\t{index}- {label}")
 
             read = input("Open a similar cheatsheet? [number/n] ")
             if read == "n":
@@ -121,13 +138,9 @@ if __name__ == "__main__":
 
             try:
                 index = int(read)
-                if not 1 <= index <= len(recommendations):
+                if not 1 <= index <= len(offered):
                     raise IndexError(index)
-                cheatsheet_file = lazy_find(
-                    lambda x: x.stem.lower() == recommendations[index - 1].word,
-                    cheatsheets(),
-                )
-                open_cheatsheet(cheatsheet_file)  # type: ignore[arg-type]
+                open_cheatsheet(offered[index - 1][1])
                 sys.exit(0)
             except ValueError, IndexError:
                 print("Invalid input!")

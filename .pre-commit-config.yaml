@@ -43,9 +43,8 @@ repos:
       rev: v2.5.0
       hooks:
           - id: mypy
-            additional_dependencies: [types-requests, types-PyYAML]
+            additional_dependencies: [types-requests, types-PyYAML, pytest]
             args: [--ignore-missing-imports]
-            exclude: ^tests/
 
     - repo: local
       hooks:
